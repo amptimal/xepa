@@ -1,0 +1,31 @@
+[package]
+name = "xepa-mip"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Xepa MIP — pure-Rust MILP branch-and-cut solver, cutting planes, conflict learning, and heuristics"
+
+[dependencies]
+xepa-core.workspace = true
+xepa-gpu.workspace = true
+faer.workspace = true
+rayon.workspace = true
+crossbeam-deque = "0.8"
+tracing.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+xepa-simplex.workspace = true
+xepa-ipm.workspace = true
+xepa-presolve.workspace = true
+
+[features]
+adaptive-lns = []
+cut-tuning = []
+diagnostic-reductions = []

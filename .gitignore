@@ -1,0 +1,57 @@
+# Rust
+target/
+**/*.rs.bk
+Cargo.lock
+!/Cargo.lock
+!/python/xepa/Cargo.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+*.egg
+
+# Native / GPU artifacts
+*.o
+*.so
+*.dylib
+*.cu.o
+
+# Benchmark data (large files)
+benchmarks/miplib/instances/
+benchmarks/mittelmann/instances/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Solver logs
+*.log
+
+# Results tracking (keep structure, ignore large result files)
+benchmarks/results/*.json
+!benchmarks/results/phase0_baseline.json
+benchmarks/results/*.md
+!benchmarks/results/.gitkeep
+
+# Model artifacts
+ml/models/*.pt
+ml/models/*.onnx
+ml/models/*.bin
+vendor/emps

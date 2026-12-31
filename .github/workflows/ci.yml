@@ -1,0 +1,56 @@
+name: Xepa checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: '3'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Set up Rust
+        run: |
+          rustup toolchain install 1.94.0 --profile minimal --component rustfmt,clippy
+          echo "RUSTUP_TOOLCHAIN=1.94.0" >> "$GITHUB_ENV"
+      - name: Formatting and lint
+        run: |
+          cargo fmt --all -- --check
+          cargo fmt --manifest-path python/xepa/Cargo.toml -- --check
+          cargo clippy --locked --workspace --all-targets
+          cargo test --locked -p xepa-bindings --no-default-features
+      - name: Workspace and model regressions
+        run: cargo test --locked --workspace --no-fail-fast
+      - name: Release packages and regression tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/xepa"
+          source "$RUNNER_TEMP/xepa/bin/activate"
+          python3 -m pip install 'maturin==1.17.1' numpy scipy highspy
+          python3 scripts/check_docs.py
+          sh scripts/test_release.sh "$RUNNER_TEMP/verified"
+          python3 scripts/check_release.py "$RUNNER_TEMP/verified"
+
+  minimum-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          rustup toolchain install 1.88.0 --profile minimal
+          cargo +1.88.0 check --locked --workspace --all-targets
+          cargo +1.88.0 check --locked --manifest-path python/xepa/Cargo.toml

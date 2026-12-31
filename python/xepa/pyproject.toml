@@ -1,0 +1,30 @@
+[build-system]
+requires = ["maturin>=1.12,<2"]
+build-backend = "maturin"
+
+[project]
+name = "xepa"
+version = "0.1.0"
+description = "Python bindings for Xepa — pure-Rust LP, MILP, QP/MIQP, and SOCP optimization solver"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE", "COMMERCIAL-LICENSE.md"]
+readme = "README.md"
+authors = [{name = "Amptimal LLC"}]
+requires-python = ">=3.10"
+keywords = ["optimization", "linear-programming", "milp", "simplex", "interior-point", "socp", "qp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Homepage = "https://github.com/amptimal/xepa"
+Repository = "https://github.com/amptimal/xepa"
+Documentation = "https://github.com/amptimal/xepa/blob/v0.1.0/src/xepa-bindings/README.md"
+Issues = "https://github.com/amptimal/xepa/issues"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]

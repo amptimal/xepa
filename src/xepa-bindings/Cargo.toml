@@ -1,0 +1,39 @@
+[package]
+name = "xepa-bindings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Xepa Bindings — xepa-solve CLI, C ABI, and high-level Rust API for LP/MILP/QP/MIQP/SOCP"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "xepa-solve"
+path = "src/main.rs"
+
+[dependencies]
+xepa-core.workspace = true
+xepa-ipm.workspace = true
+xepa-presolve.workspace = true
+xepa-mip.workspace = true
+xepa-uc = { workspace = true, optional = true }
+xepa-gpu.workspace = true
+xepa-simplex.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[features]
+default = ["uc"]
+uc = ["dep:xepa-uc"]
+
+[dev-dependencies]
+tempfile = "3"

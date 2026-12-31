@@ -1,0 +1,75 @@
+[workspace]
+resolver = "2"
+members = [
+    "src/xepa-core",
+    "src/xepa-ipm",
+    "src/xepa-presolve",
+    "src/xepa-mip",
+    "src/xepa-uc",
+    "src/xepa-gpu",
+    "src/xepa-simplex",
+    "src/xepa-bindings",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "PolyForm-Noncommercial-1.0.0"
+homepage = "https://github.com/amptimal/xepa"
+repository = "https://github.com/amptimal/xepa"
+authors = ["Amptimal LLC"]
+description = "Xepa — Pure-Rust LP, MILP, QP/MIQP, and SOCP optimization solver"
+keywords = ["optimization", "linear-programming", "milp", "simplex", "interior-point"]
+categories = ["mathematics", "algorithms", "science"]
+
+[workspace.dependencies]
+# Sparse linear algebra
+faer = "0.22"
+
+# Data structures and parallelism
+ndarray = "0.16"
+rayon = "1.10"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Testing and benchmarking
+criterion = "0.5"
+
+# Workspace crate cross-references
+xepa-core = { path = "src/xepa-core", version = "0.1.0" }
+xepa-ipm = { path = "src/xepa-ipm", version = "0.1.0" }
+xepa-presolve = { path = "src/xepa-presolve", version = "0.1.0" }
+xepa-mip = { path = "src/xepa-mip", version = "0.1.0" }
+xepa-uc = { path = "src/xepa-uc", version = "0.1.0" }
+xepa-gpu = { path = "src/xepa-gpu", version = "0.1.0" }
+xepa-simplex = { path = "src/xepa-simplex", version = "0.1.0" }
+xepa-bindings = { path = "src/xepa-bindings", version = "0.1.0" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# Apple's native linker rejects some symbol-stripped Rust cdylibs with a
+# misaligned LINKEDIT string pool. Keep this target linkable from C clients.
+[profile.release.package.xepa-bindings]
+strip = "none"
+
+[profile.bench]
+inherits = "release"
+debug = true
